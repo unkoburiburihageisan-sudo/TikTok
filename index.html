@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>詐欺師診断サイト</title>
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f2f2f2;
+  text-align: center;
+}
+
+.header {
+  background: #ff4d4d;
+  color: white;
+  padding: 15px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.card {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+h1 {
+  margin: 10px 0;
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  font-size: 18px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  font-size: 18px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">詐欺師診断サイト</div>
+
+<div class="card">
+  <h1>TikTok詐欺師診断</h1>
+  <p>TikTokユーザーの名前から詐欺の可能性を診断します</p>
+
+  <input id="name" placeholder="ユーザー名を入力">
+  <br>
+  <button onclick="check()">診断を開始</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function check() {
+  let name = document.getElementById("name").value;
+
+  if (name === "") {
+    alert("名前入力してや");
+    return;
+  }
+
+  // ランダム結果
+  let percent = Math.floor(Math.random() * 101);
+
+  let text = "";
+  if (percent > 80) {
+    text = "⚠️ 詐欺師の可能性 高い (" + percent + "%)";
+  } else if (percent > 40) {
+    text = "🤔 少し怪しい (" + percent + "%)";
+  } else {
+    text = "✅ 安全っぽい (" + percent + "%)";
+  }
+
+  document.getElementById("result").innerText = text;
+}
+</script>
+
+</body>
+</html>
